@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #04010a; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-    h1, h2, h3, .raj { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+    h1, h2, h3, .raj { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.6px; }
 
     .app {
       width: 100%; max-width: 440px; min-height: 100vh;
@@ -28,9 +28,9 @@
     }
     .topbar {
       position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; background: rgba(9, 4, 18, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; background: rgba(9, 4, 18, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
     }
-    .brand { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+    .brand { font-family: 'Rajdhani', sans-serif; font-size: 21px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
     .brand span { color: #fff; }
     .pills { display: flex; gap: 8px; }
     .pill {
@@ -75,26 +75,32 @@
     .sec-head h3 { font-size: 16px; }
     .sec-head span { font-size: 11px; color: var(--gold); font-weight: 600; }
 
+    /* Minimal Pro Badges */
     .badge-blue { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:#3b82f6; color:#fff; font-size:10px; font-weight:900; margin-left:5px; }
     .badge-gold { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:linear-gradient(135deg,#f59e0b,#fde047); color:#090412; font-size:10px; font-weight:900; margin-left:5px; }
     .badge-green { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:#10b981; color:#090412; font-size:10px; font-weight:900; margin-left:5px; }
     .badge-pro { display:inline-flex; align-items:center; padding:1px 6px; border-radius:5px; background:linear-gradient(90deg,#0284c7,#38bdf8); color:#090412; font-size:9.5px; font-weight:900; letter-spacing:0.6px; margin-left:5px; }
 
-    .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .mode-tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-align: center; cursor: pointer; position: relative; }
-    .mode-poster { width: 100%; aspect-ratio: 1 / 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 4px; background-size: cover; background-position: center; }
-    .mode-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,4,18,0.95) 10%, rgba(9,4,18,0.15) 65%, transparent 100%); }
-    .poster-badge-txt { position: relative; z-index: 2; font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 800; color: #ff3b3b; text-shadow: 0 2px 6px #000; }
-    .mode-label-bar { padding: 6px 4px; background: #120924; font-size: 10.5px; font-weight: 800; color: #fff; text-transform: uppercase; }
-    .lock-overlay { position: absolute; inset: 0; z-index: 5; background: rgba(9, 4, 18, 0.74); backdrop-filter: blur(1px); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--gold); }
-
-    .packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .pack-card {
-      background: #0a0514; border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px;
-      text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    /* Separate Horizontal Game Mode Tabs */
+    .mode-tabs-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .active-modes-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-tab-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: 0.2s;
     }
-    .pack-card.pro { border-color: rgba(56, 189, 248, 0.55); }
-    .pack-card.gold { border-color: rgba(251, 191, 36, 0.65); background: linear-gradient(180deg, rgba(251,191,36,0.12), #0a0514); }
+    .mode-tab-card.selected { border-color: var(--gold); background: linear-gradient(135deg, #2e1065, #150c29); }
+    .locked-modes-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .locked-pill {
+      flex-shrink: 0; background: #100821; border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+
+    /* Pass Benefits Comparison Table */
+    .pass-table { width: 100%; border-collapse: collapse; font-size: 11px; margin: 10px 0; }
+    .pass-table th, .pass-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: center; }
+    .pass-table th { background: #1f123d; color: var(--gold); font-family: 'Rajdhani', sans-serif; font-size: 13px; }
+    .pass-table td:first-child { text-align: left; font-weight: 600; color: #cbd5e1; }
 
     .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .ach-item {
@@ -116,7 +122,7 @@
     .slot { background: #090412; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
     .avatar { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 5px; background: linear-gradient(135deg, var(--purple), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #090412; }
     .avatar.gold-ring { box-shadow: 0 0 0 3px var(--gold), 0 0 14px rgba(251,191,36,0.5); }
-    .chat-box { background: #090412; border: 1px solid var(--border); border-radius: 12px; padding: 10px; height: 130px; overflow-y: auto; font-size: 12px; margin-bottom: 8px; }
+    .chat-box { background: #090412; border: 1px solid var(--border); border-radius: 12px; padding: 10px; height: 120px; overflow-y: auto; font-size: 12px; margin-bottom: 8px; }
     .chat-msg { margin-bottom: 6px; }
     .chat-msg b { color: var(--gold); }
 
@@ -124,13 +130,12 @@
     .compliance-footer { text-align: center; font-size: 10.5px; color: var(--muted); padding: 12px 10px; margin-top: 8px; border-top: 1px solid var(--border); }
     .compliance-links { color: #f87171; font-weight: 600; margin-top: 4px; cursor: pointer; }
 
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86); z-index: 120; align-items: center; justify-content: center; padding: 18px; }
-        .modal-bg.open { display: flex; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
 
     .receipt-paper { width: 100%; max-width: 340px; background: #ffffff; color: #111827; padding: 22px 18px; position: relative; font-family: 'JetBrains Mono', monospace; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
     .receipt-paper::before, .receipt-paper::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background-size: 16px 10px; }
-    .receipt-paper::before { top: -10px; background-image: linear-gradient(135deg, transparent 50%, #ffffff 50%), linear-gradient(225deg, transparent 50%, #ffffff 50%); }
-    .receipt-paper::after { bottom: -10px; background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%), linear-gradient(315deg, transparent 50%, #ffffff 50%); }
+        .receipt-paper::after { bottom: -10px; background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%), linear-gradient(315deg, transparent 50%, #ffffff 50%); }
     .rec-line { border-top: 1px dashed #9ca3af; margin: 10px 0; }
     .rec-row { display: flex; justify-content: space-between; font-size: 11.5px; margin: 5px 0; }
     .code-box { border: 1.5px dashed #374151; border-radius: 8px; padding: 10px; margin: 12px 0; text-align: center; background: #f9fafb; }
@@ -147,7 +152,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">👑 TOURNEX <span>ESPORTS</span></div>
+    <div class="brand">TOURNEX <span>ESPORTS</span></div>
     <div class="pills">
       <div class="pill gems" onclick="switchTab('wallet')">💎 <span id="top-gems">0</span></div>
       <div class="pill cash" onclick="switchTab('wallet')">₹<span id="top-cash">0</span></div>
@@ -156,7 +161,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- 1. HOME SCREEN (OPEN ENTRY) -->
+  <!-- 1. HOME SCREEN -->
   <div id="screen-home" class="screen active">
     <div class="tabs">
       <button class="tab-btn" onclick="filterHomeTab('ongoing', this)">🔴 Ongoing</button>
@@ -165,10 +170,10 @@
     </div>
 
     <div class="sec-head">
-      <h3>🎮 Tournaments</h3>
-      <span>Select your game</span>
+      <h3>🎮 Game Modes</h3>
+      <span>Tap mode to switch</span>
     </div>
-    <div class="modes-grid" id="modes-grid"></div>
+    <div class="mode-tabs-wrap" id="modes-container"></div>
 
     <div class="sec-head">
       <h3 id="mode-heading">⚡ LONE WOLF (LW 1V1)</h3>
@@ -186,7 +191,7 @@
   <div id="screen-esports" class="screen">
     <div class="tabs">
       <button class="tab-btn active" id="es-tab-cup" onclick="switchEsportsSub('cup')">🏆 4-Sunday Cup</button>
-      <button class="tab-btn" id="es-tab-squad" onclick="switchEsportsSub('squad')">🚩 Squad & Chat</button>
+      <button class="tab-btn" id="es-tab-squad" onclick="switchEsportsSub('squad')">🚩 Squad & Timings</button>
       <button class="tab-btn" id="es-tab-lb" onclick="switchEsportsSub('lb')">📊 Standings</button>
     </div>
 
@@ -195,7 +200,7 @@
         <span class="tag">4 SUNDAYS • 6 MATCHES/SUNDAY • MONTHLY SALARY</span>
         <h2 style="font-size: 22px;">SUNDAY SQUAD CHAMPIONSHIP</h2>
         <p style="font-size: 11.5px; color: #cbd5e1; margin: 4px 0 10px;">
-          Free Entry for <b>Weekly PRO & Monthly Gold</b> pass holders (or 10,000 💎). Hit minimum cut-off each Sunday to win Monthly Salary!
+          <b>10,000 💎 per person</b> (or Free with Weekly/Monthly Pass). All 4 squad members must unlock entry before Sunday 1!
         </p>
 
         <div class="stages">
@@ -211,7 +216,7 @@
           <div style="display:flex; justify-content:space-between;"><span>🥉 3rd Squad (Equal Split)</span><b style="color:var(--gold);">40,000 💎 (₹40)</b></div>
         </div>
 
-        <button class="btn-gold" onclick="registerSundaySquad()">REGISTER SQUAD (FREE WITH PASS / 10K 💎)</button>
+        <button class="btn-gold" onclick="unlockMyEsportsSlot()">UNLOCK MY ESPORTS ENTRY (10,000 💎 / PASS)</button>
       </div>
     </div>
 
@@ -220,22 +225,32 @@
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
             <h3 style="font-size:18px; color:var(--gold);">RDX LEGENDS</h3>
-            <div style="font-size:11px; color:var(--muted);">🚩 Captain Controls Roster • <span style="color:var(--green);">Stage 1 Open</span></div>
+            <div style="font-size:11px; color:var(--muted);" id="squad-lock-status">⏳ Waiting for 4/4 Members to Unlock Entry</div>
           </div>
           <button class="btn-outline" onclick="showToast('📩 Share Squad ID with verified teammates!')">+ Invite UID</button>
         </div>
-        <div class="squad-grid">
-          <div class="slot"><div class="avatar">P</div><div style="font-size:12px; font-weight:700;">🚩 RDX_PRINCE<span class="badge-blue">✓</span></div><div style="font-size:10px; color:var(--gold);">Captain</div></div>
-          <div class="slot"><div class="avatar">K</div><div style="font-size:12px; font-weight:700;">RDX_KING<span class="badge-pro">PRO</span></div><div style="font-size:10px; color:var(--cyan);">Weekly Pass</div></div>
-          <div class="slot"><div class="avatar">D</div><div style="font-size:12px; font-weight:700;">RDX_DEVIL<span class="badge-green">✓</span></div><div style="font-size:10px; color:var(--green);">Champion</div></div>
-          <div class="slot" style="border-style:dashed; opacity:0.65;"><div class="avatar" style="background:#2e1b59; color:#fff;">+</div><div style="font-size:11px; font-weight:700;">Invite Slot 4</div></div>
+        <div class="squad-grid" id="squad-slots-grid"></div>
+      </div>
+
+      <div id="sunday-schedule-card" class="card" style="display:none; border-color:var(--green); background:linear-gradient(135deg,#064e3b,#150c29);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="font-size:16px; color:#6ee7b7;">🔒 SQUAD LOCKED • SUNDAY TIMINGS</h3>
+          <span class="tag" style="margin:0; border-color:#6ee7b7; color:#6ee7b7;">6 MATCHES</span>
+        </div>
+        <div style="font-size:11.5px; color:#e2e8f0; line-height:1.75;">
+          <div>• <b>Match 1 (Bermuda):</b> Sunday, 7:00 PM IST</div>
+          <div>• <b>Match 2 (Purgatory):</b> Sunday, 7:35 PM IST</div>
+          <div>• <b>Match 3 (Kalahari):</b> Sunday, 8:10 PM IST</div>
+          <div>• <b>Match 4 (Bermuda):</b> Sunday, 8:45 PM IST</div>
+          <div>• <b>Match 5 (Purgatory):</b> Sunday, 9:20 PM IST</div>
+          <div>• <b>Match 6 (Alpine):</b> Sunday, 9:55 PM IST</div>
         </div>
       </div>
 
       <div class="card">
         <h3 style="font-size:15px; margin-bottom:6px;">💬 Live Squad Chat</h3>
         <div class="chat-box" id="squad-chat-box">
-          <div class="chat-msg"><b>🚩 Captain:</b> Sunday 6 matches ke liye sab 6:45 PM online aa jana!</div>
+          <div class="chat-msg"><b>🚩 Captain:</b> Sab apni entry unlock kar lo taaki Sunday timings khul jayein!</div>
         </div>
         <div style="display:flex; gap:6px;">
           <input type="text" id="chat-input" placeholder="Message squad..." style="margin:0;" />
@@ -279,43 +294,17 @@
 
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="font-size:15px;">⚡ Gems & VIP Memberships</h3>
-                <span style="font-size:11px; color:var(--green); font-weight:700;">Fee: ₹0.00</span>
+        <h3 style="font-size:15px;">⚡ Get Entry Gems</h3>
+        <span style="font-size:11px; color:var(--green); font-weight:700;">Deposit Fee: ₹0.00</span>
       </div>
-      <button class="btn-purple" onclick="watchAdsGramAd()">🎬 Watch Free Ad (+50 💎)</button>
-
-      <div class="packs-grid">
-        <div class="pack-card" onclick="payWithCashfree('starter10', 10, 1000)">
-          <div>
-            <div style="font-size:10px; color:var(--muted); font-weight:700;">STARTER</div>
-            <div class="raj" style="font-size:18px; font-weight:700; color:var(--cyan); margin:3px 0;">1,000 💎</div>
-            <div style="font-size:9.5px; color:var(--muted);">Instant Gems</div>
-          </div>
-          <div style="background:#2f1c5c; color:#fff; font-size:11px; font-weight:800; padding:5px; border-radius:8px; margin-top:8px;">₹10</div>
-        </div>
-
-        <div class="pack-card pro" onclick="payWithCashfree('weekly20', 20, 2000)">
-          <div>
-            <div style="font-size:10px; color:var(--cyan); font-weight:800;">WEEKLY PRO</div>
-            <div class="raj" style="font-size:18px; font-weight:700; color:#fff; margin:3px 0;">5,500 💎</div>
-            <div style="font-size:9.5px; color:var(--cyan);">2.5k + 500/day<br>Auto 12AM IST</div>
-          </div>
-          <div style="background:var(--cyan); color:#090412; font-size:11px; font-weight:800; padding:5px; border-radius:8px; margin-top:8px;">₹20</div>
-        </div>
-
-        <div class="pack-card gold" onclick="payWithCashfree('monthly50', 50, 5000)">
-          <div>
-            <div style="font-size:10px; color:var(--gold); font-weight:800;">MONTHLY</div>
-            <div class="raj" style="font-size:18px; font-weight:700; color:var(--gold); margin:3px 0;">20,000 💎</div>
-            <div style="font-size:9.5px; color:#fde047;">5.5k + 500/day<br>Auto 12AM IST</div>
-          </div>
-          <div style="background:var(--gold); color:#090412; font-size:11px; font-weight:800; padding:5px; border-radius:8px; margin-top:8px;">₹50</div>
-        </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-purple" onclick="watchAdsGramAd()">🎬 Free Ad (+50 💎)</button>
+        <button class="btn-gold" onclick="openPassModal()">🎟️ PASS (Benefits)</button>
       </div>
     </div>
 
     <div class="card" style="border-color: rgba(251, 191, 36, 0.4);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <h3 style="font-size:15px; color:var(--gold);">🔄 Gems to Rupees Converter</h3>
         <button class="btn-sm" style="background:#2f1c5c; color:var(--gold);" onclick="openRulesModal()">? Rules</button>
       </div>
@@ -415,6 +404,62 @@
     <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="ico">👤</span>Profile</button>
   </nav>
 
+  <!-- PASS BENEFITS TABLE MODAL -->
+  <div id="pass-modal" class="modal-bg" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="card" style="max-width:390px; width:100%; border-color:var(--gold); padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="font-size:18px; color:var(--gold);">🎟️ Choose Your Pass</h3>
+        <span style="font-size:11px; color:var(--green); font-weight:700;">₹0 Fee</span>
+      </div>
+      <p style="font-size:11px; color:var(--muted);">Compare benefits & select any plan below:</p>
+
+      <table class="pass-table">
+        <tr>
+          <th>Benefits</th>
+          <th>Starter<br>₹10</th>
+          <th>Weekly<br>₹20</th>
+          <th>Monthly<br>₹50</th>
+        </tr>
+        <tr>
+          <td>Instant Gems</td>
+          <td>1,000 💎</td>
+          <td>2,500 💎</td>
+          <td>5,500 💎</td>
+        </tr>
+        <tr>
+          <td>Daily 12AM Auto</td>
+          <td>—</td>
+          <td>+500 × 6d</td>
+          <td>+500 × 29d</td>
+        </tr>
+        <tr>
+          <td>Total Gems</td>
+          <td><b>1,000 💎</b></td>
+          <td><b style="color:var(--cyan);">5,500 💎</b></td>
+          <td><b style="color:var(--gold);">20,000 💎</b></td>
+        </tr>
+        <tr>
+          <td>Sunday eSports</td>
+          <td>—</td>
+          <td>1 Sun Free</td>
+          <td>4 Sun Free</td>
+        </tr>
+        <tr>
+          <td>Display Badge</td>
+          <td>—</td>
+          <td><span class="badge-pro">PRO</span></td>
+          <td><span class="badge-gold">✓</span> + Ring</td>
+        </tr>
+      </table>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px;">
+        <button class="btn-outline" style="padding:9px 4px; font-weight:800;" onclick="payWithCashfree('starter10', 10, 1000)">Buy ₹10</button>
+        <button class="btn-purple" style="padding:9px 4px; background:var(--cyan); color:#090412; font-weight:800;" onclick="payWithCashfree('weekly20', 20, 2500)">Buy ₹20</button>
+        <button class="btn-gold" style="padding:9px 4px;" onclick="payWithCashfree('monthly50', 50, 5500)">Buy ₹50</button>
+      </div>
+    </div>
+  </div>
+
   <!-- VERIFY MODAL -->
   <div id="verify-modal" class="modal-bg" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="hero" style="max-width:360px; width:100%; margin:0;">
@@ -439,10 +484,10 @@
       <h3 style="font-size:18px; color:var(--gold); margin-bottom:8px;">📜 Rules, Terms & Refund Policy</h3>
       <ul style="font-size:12px; color:#cbd5e1; padding-left:16px; line-height:1.6;">
         <li><b>Operator:</b> TOURNEX ESPORTS is operated by SHAIKH NOORMOHAMMAD MOHAMMADISMAIL.</li>
-        <li><b>Single Currency:</b> 1,000 Gems = ₹1.00.</li>
-                <li><b>Memberships & Refund Policy:</b> ₹0.00 deposit fee. Starter Pack (₹10), Weekly PRO (₹20), and Monthly Gold (₹50) passes are non-refundable. Daily 500 Gems auto-credit after 12:00 AM IST.</li>
-        <li><b>Minimum Payout & Fee:</b> Min ₹10.00 via UPI or Google Play Redeem Code. Flat ₹1.00 processing fee applies on withdrawals.</li>
-        <li><b>Fair Play:</b> Level 40+ verified accounts only. Hack/emulator = permanent ban.</li>
+                <li><b>Single Currency:</b> 1,000 Gems = ₹1.00.</li>
+        <li><b>Passes & Refund Policy:</b> ₹0.00 deposit fee. Starter (₹10), Weekly PRO (₹20), and Monthly Gold (₹50) passes are non-refundable. Daily 500 Gems auto-credit after 12:00 AM IST.</li>
+        <li><b>Sunday eSports Gate:</b> 10,000 Gems per player (or active Pass). All 4 squad members must unlock entry before Sunday timings unlock.</li>
+        <li><b>Minimum Payout & Fee:</b> Min ₹10.00 via UPI or Google Play Redeem Code. Flat ₹1.00 processing fee applies.</li>
       </ul>
       <button class="btn-gold" style="margin-top:12px;" onclick="document.getElementById('rules-modal').classList.remove('open')">GOT IT</button>
     </div>
@@ -455,30 +500,32 @@
 
   const cashfree = Cashfree({ mode: "production" });
 
-  // EASY MODE CONTROLLER: Abhi sirf LW 1V1 aur CS 1V1 (locked: false) chalu hain
   const GAME_MODES = [
-    { id: "lw1v1", label: "LONE WOLF", badge: "LW 1V1", fee: 100, prize: 180, bg: "linear-gradient(135deg,#450a0a,#1e1b4b)", img: "", locked: false },
-    { id: "cs1v1", label: "CLASH SQUAD", badge: "CS 1V1", fee: 100, prize: 180, bg: "linear-gradient(135deg,#7f1d1d,#0f172a)", img: "", locked: false },
-    { id: "fullmap", label: "FULL MAP", badge: "FULL MAP", fee: 100, prize: 500, bg: "linear-gradient(135deg,#78350f,#1e1b4b)", img: "", locked: true },
-    { id: "survival", label: "SURVIVAL", badge: "SURVIVAL", fee: 100, prize: 400, bg: "linear-gradient(135deg,#1e3a8a,#090412)", img: "", locked: true },
-    { id: "freematches", label: "FREE MATCHES", badge: "FREE", fee: 50, prize: 80, bg: "linear-gradient(135deg,#064e3b,#090412)", img: "", locked: true },
-    { id: "mix2v2", label: "LW/CS 2V2 MIX", badge: "LW/CS 2V2", fee: 150, prize: 260, bg: "linear-gradient(135deg,#581c87,#090412)", img: "", locked: true },
-    { id: "csheadshot", label: "CS HEADSHOT", badge: "CS HEADSHOT", fee: 100, prize: 180, bg: "linear-gradient(135deg,#881337,#090412)", img: "", locked: true },
-    { id: "lwheadshot", label: "LW HEADSHOT", badge: "LW HEADSHOT", fee: 100, prize: 180, bg: "linear-gradient(135deg,#312e81,#090412)", img: "", locked: true },
-    { id: "cs4v4", label: "CS 4V4", badge: "CS 4V4", fee: 200, prize: 350, bg: "linear-gradient(135deg,#701a75,#090412)", img: "", locked: true }
+    { id: "lw1v1", label: "Lone Wolf 1v1", badge: "LW 1V1", fee: 100, prize: 180, locked: false },
+    { id: "cs1v1", label: "Clash Squad 1v1", badge: "CS 1V1", fee: 100, prize: 180, locked: false },
+    { id: "fullmap", label: "FULL MAP", badge: "FULL MAP", fee: 100, prize: 500, locked: true },
+    { id: "survival", label: "SURVIVAL", badge: "SURVIVAL", fee: 100, prize: 400, locked: true },
+    { id: "freematches", label: "FREE", badge: "FREE", fee: 50, prize: 80, locked: true },
+    { id: "mix2v2", label: "LW/CS 2V2", badge: "LW/CS 2V2", fee: 150, prize: 260, locked: true },
+    { id: "csheadshot", label: "CS HEADSHOT", badge: "CS HEADSHOT", fee: 100, prize: 180, locked: true },
+    { id: "lwheadshot", label: "LW HEADSHOT", badge: "LW HEADSHOT", fee: 100, prize: 180, locked: true },
+    { id: "cs4v4", label: "CS 4V4", badge: "CS 4V4", fee: 200, prize: 350, locked: true }
   ];
 
-  // APNA FIREBASE CONFIG YAHAN PASTE KAREIN
+  // AAPKA ASLI FIREBASE CONFIG (LIVE)
   const firebaseConfig = {
-    apiKey: "YOUR_FIREBASE_API_KEY",
-    authDomain: "YOUR_https://firebaseapp.com",
-    databaseURL: "https://YOUR_https://firebaseio.com",
-    projectId: "YOUR_PROJECT"
+    apiKey: "AIzaSyAUZnSKAy-e17XVGYatX6KzIcB_prJujlQ",
+    authDomain: "tournex-esports.firebaseapp.com",
+    databaseURL: "https://firebasedatabase.app",
+    projectId: "tournex-esports",
+    storageBucket: "tournex-esports.firebasestorage.app",
+    messagingSenderId: "821661971923",
+    appId: "1:821661971923:web:5a0896b23e6d0224112b26",
+    measurementId: "G-6YZXBEK7J4"
   };
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
-  // APNA ADSGRAM REWARDED BLOCK ID YAHAN PASTE KAREIN
   const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "YOUR_ADSGRAM_BLOCK_ID" }) : null;
 
   const tgUser = tg?.initDataUnsafe?.user || { id: "demo_user_101", first_name: "RDX_PRINCE" };
@@ -497,6 +544,7 @@
     passType: "",
     passExpiry: 0,
     lastCreditedIst: "",
+    esportsUnlocked: false,
     equippedBadge: "",
     badges: { blue: false, pro: false, gold: false, green: false },
     transactions: {}
@@ -518,7 +566,6 @@
     }
   });
 
-  // AUTOMATIC 12:00 AM IST DAILY GEMS CREDIT
   async function autoCreditPassGems() {
     if (!userData.passExpiry || Date.now() > userData.passExpiry) return;
     const todayIst = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -547,6 +594,8 @@
     }
   }
 
+  function openPassModal() { document.getElementById("pass-modal").classList.add("open"); }
+
   function openVerifyModal() {
     if (userData.status === "pending") return showToast("⏳ Your UID is under Admin review on Telegram!");
     if (userData.status === "approved") return showToast("✅ Your account is already verified!");
@@ -572,6 +621,7 @@
   }
 
   async function payWithCashfree(packType, amount, gems) {
+    document.getElementById("pass-modal").classList.remove("open");
     showToast("⏳ Opening Cashfree Payment...");
     try {
       const res = await fetch("/api/bot", {
@@ -580,7 +630,7 @@
         body: JSON.stringify({ action: "create_cashfree_order", tgId: userId, ign: userData.ign, packType, amount, gems })
       });
       const data = await res.json();
-      if (!data.ok || !data.payment_session_id) return showToast("⚠️ Payment gateway error. Try again!");
+      if (!data.ok || !data.payment_session_id) return showToast("⚠️ Cashfree API key not configured yet.");
       cashfree.checkout({ paymentSessionId: data.payment_session_id, redirectTarget: "_self" });
     } catch (e) {
       showToast("⚠️ Network error while starting payment.");
@@ -601,26 +651,37 @@
     return "";
   }
 
-  function renderModeTiles() {
-    document.getElementById("modes-grid").innerHTML = GAME_MODES.map((m, idx) => {
-      const bgStyle = m.img ? `background-image:url('${m.img}')` : `background:${m.bg}`;
-      return `
-        <div class="mode-tile" onclick="handleModeClick(${idx})">
-          ${m.locked ? `<div class="lock-overlay">🔒<br>SOON</div>` : ""}
-          <div class="mode-poster" style="${bgStyle}">
-            <div class="poster-badge-txt">${m.badge}</div>
+  function renderModeTabs() {
+    const activeModes = GAME_MODES.filter(m => !m.locked);
+    const lockedModes = GAME_MODES.filter(m => m.locked);
+
+    document.getElementById("modes-container").innerHTML = `
+      <div class="active-modes-row">
+        ${activeModes.map(m => `
+          <div class="mode-tab-card ${activeModeObj.id === m.id ? 'selected' : ''}" onclick="selectMode('${m.id}')">
+            <div>
+              <div style="font-size:10px; color:var(--green); font-weight:800;">● LIVE</div>
+              <div class="raj" style="font-size:16px; font-weight:700; color:#fff;">${m.badge}</div>
+              <div style="font-size:10px; color:var(--muted);">${m.label}</div>
+            </div>
+            <div style="font-size:18px;">⚔️</div>
           </div>
-          <div class="mode-label-bar">${m.label}</div>
-        </div>
-      `;
-    }).join("");
+        `).join("")}
+      </div>
+      <div class="locked-modes-strip">
+        ${lockedModes.map(m => `
+          <div class="locked-pill" onclick="showToast('🔒 ${m.badge} jald hi chalu hoga! Abhi LW 1V1 & CS 1V1 live hain.')">🔒 ${m.badge}</div>
+        `).join("")}
+      </div>
+    `;
   }
 
-  function handleModeClick(idx) {
-    const m = GAME_MODES[idx];
-    if (m.locked) return showToast(`🔒 ${m.label} abhi band hai! Abhi sirf LW 1V1 & CS 1V1 chalu hain.`);
-    activeModeObj = m;
-    document.getElementById("mode-heading").innerText = `⚡ ${m.label} (${m.badge})`;
+  function selectMode(id) {
+    const found = GAME_MODES.find(m => m.id === id);
+    if (!found) return;
+    activeModeObj = found;
+    document.getElementById("mode-heading").innerText = `⚡ ${found.label} (${found.badge})`;
+    renderModeTabs();
     renderMatches("upcoming");
   }
 
@@ -655,11 +716,11 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <span class="tag" style="margin:0;">${activeModeObj.badge}</span>
+                      <span class="tag" style="margin:0;">${activeModeObj.badge}</span>
             <h3 style="font-size:17px; margin-top:4px;">1v1 Arena Match #208</h3>
             <div style="font-size:11px; color:var(--muted);">🕒 Today, 9:00 PM • Slots: 1/2</div>
-        </div>
-                  <button class="btn-gold" style="width:auto; padding:9px 14px;" onclick="joinMatch(${activeModeObj.fee})">Join (${activeModeObj.fee} 💎)</button>
+          </div>
+          <button class="btn-gold" style="width:auto; padding:9px 14px;" onclick="joinMatch(${activeModeObj.fee})">Join (${activeModeObj.fee} 💎)</button>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
           <span>Winner Reward: <b style="color:var(--gold);">${activeModeObj.prize} Gems 💎</b></span>
@@ -670,22 +731,60 @@
 
   async function joinMatch(cost) {
     if (userData.status !== "approved") return openVerifyModal();
-    if (userData.gems < cost) { switchTab("wallet"); return showToast("💎 Not enough Gems! Watch Ad or Get Pass"); }
+    if (userData.gems < cost) { switchTab("wallet"); return showToast("💎 Not enough Gems! Watch Ad or Open PASS"); }
     await db.ref(`users/${userId}`).update({ gems: userData.gems - cost });
     showToast("✅ Joined! Room ID & Pass 10 mins before match.");
   }
 
-  async function registerSundaySquad() {
+  async function unlockMyEsportsSlot() {
     if (userData.status !== "approved") return openVerifyModal();
     const hasPass = userData.passExpiry > Date.now();
-    if (!hasPass && userData.gems < 10000) {
+
+    if (userData.esportsUnlocked || hasPass) {
+      await db.ref(`users/${userId}`).update({ esportsUnlocked: true });
+      switchEsportsSub("squad");
+      return showToast("✅ Your eSports Entry is Unlocked!");
+    }
+
+    if (userData.gems < 10000) {
       switchTab("wallet");
-      return showToast("💎 Need Weekly/Monthly Pass OR 10,000 Gems!");
+      return showToast("💎 Need 10,000 Gems per person (or Weekly/Monthly Pass)!");
     }
-    if (!hasPass) {
-      await db.ref(`users/${userId}`).update({ gems: userData.gems - 10000 });
-    }
-    showToast("🏆 Squad Registered for Sunday 1 Championship!");
+
+    await db.ref(`users/${userId}`).update({
+      gems: userData.gems - 10000,
+      esportsUnlocked: true
+    });
+    switchEsportsSub("squad");
+    showToast("🏆 Entry Unlocked! Squad & Sunday Timings Updated.");
+  }
+
+  function renderSquadSlots() {
+    const myUnlocked = Boolean(userData.esportsUnlocked || userData.passExpiry > Date.now());
+    const members = [
+      { name: userData.ign, role: "Captain", badge: getBadgeHtml(userData.equippedBadge), unlocked: myUnlocked },
+      { name: "RDX_KING", role: "Player 2", badge: `<span class="badge-pro">PRO</span>`, unlocked: true },
+      { name: "RDX_DEVIL", role: "Player 3", badge: `<span class="badge-blue">✓</span>`, unlocked: true },
+      { name: "RDX_VIPER", role: "Player 4", badge: `<span class="badge-green">✓</span>`, unlocked: myUnlocked }
+    ];
+
+    const unlockedCount = members.filter(m => m.unlocked).length;
+    const allLockedReady = unlockedCount === 4;
+
+    document.getElementById("squad-slots-grid").innerHTML = members.map(m => `
+      <div class="slot" style="border-color:${m.unlocked ? 'rgba(16,185,129,0.5)' : 'rgba(239,68,68,0.45)'};">
+        <div class="avatar">${(m.name || "P")[0].toUpperCase()}</div>
+        <div style="font-size:12px; font-weight:700;">${m.name}${m.badge}</div>
+        <div style="font-size:10px; color:${m.unlocked ? 'var(--green)' : 'var(--red)'}; font-weight:700; margin-top:2px;">
+          ${m.unlocked ? '✓ Entry Unlocked' : '🔒 Pending 10k 💎'}
+        </div>
+      </div>`).join("");
+
+    document.getElementById("squad-lock-status").innerHTML = allLockedReady
+      ? `<span style="color:var(--green); font-weight:700;">🔒 Squad Auto-Locked (4/4 Ready)</span>`
+      : `<span style="color:var(--gold);">⏳ ${unlockedCount}/4 Unlocked — Unlock entry to see Sunday timings</span>`;
+
+    document.getElementById("sunday-schedule-card").style.display = allLockedReady ? "block" : "none";
   }
 
   function sendChat() {
@@ -699,7 +798,7 @@
   }
 
   function watchAdsGramAd() {
-    if (!AdController) return showToast("⚠️ AdsGram SDK not loaded");
+    if (!AdController) return showToast("⚠️ AdsGram Block ID not configured yet.");
     AdController.show().then(async () => {
       await db.ref(`users/${userId}`).update({ gems: (userData.gems || 0) + 50 });
       showToast("💎 +50 Gems Credited!");
@@ -813,7 +912,7 @@
     document.getElementById("top-gems").innerText = userData.gems || 0;
     document.getElementById("top-cash").innerText = userData.cash || 0;
     document.getElementById("w-gems").innerText = userData.gems || 0;
-    document.getElementById("w-cash").innerText = userData.cash || 0;
+      document.getElementById("w-cash").innerText = userData.cash || 0;
 
     const hasActivePass = userData.passExpiry > Date.now();
     document.getElementById("active-pass-banner").style.display = hasActivePass ? "block" : "none";
@@ -853,21 +952,24 @@
     document.getElementById("st-kills").innerText = userData.kills || 0;
     document.getElementById("st-won").innerText = userData.gemsWon || 0;
 
+    renderSquadSlots();
+
     const txList = Object.values(userData.transactions || {}).reverse();
     document.getElementById("tx-history").innerHTML = txList.length
       ? txList.map(tx => `
         <div class="tx-row" onclick="openReceipt('${tx.id}')">
           <div>
             <div style="font-size:12.5px; font-weight:700;">${tx.title}</div>
-              <div style="font-size:10.5px; color:var(--muted);">${tx.status} • Tap for Bill 🧾</div>
+            <div style="font-size:10.5px; color:var(--muted);">${tx.status} • Tap for Bill 🧾</div>
           </div>
           <div style="font-weight:800; font-size:13px; color:var(--gold);">${tx.displayAmt}</div>
         </div>`).join("")
       : `<div style="text-align:center; font-size:12px; color:var(--muted); padding:14px;">No transactions yet</div>`;
   }
 
-  renderModeTiles();
+  renderModeTabs();
   renderMatches("upcoming");
+  updateUI();
 </script>
 </body>
 </html>
