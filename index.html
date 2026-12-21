@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TOURNEX ESPORTS</title>
+  <script src="https://telegram.org"></script>
+  <script src="https://cashfree.com"></script>
+  <script src="https://adsgram.ai"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090412; --card: #150c29; --card-2: #1f123d; --border: #2f1c5c;
+      --purple: #8b3dff; --gold: #fbbf24; --cyan: #38bdf8; --green: #10b981;
+      --red: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #04010a; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+    h1, h2, h3, .raj { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .app {
+      width: 100%; max-width: 440px; min-height: 100vh;
+      background: radial-gradient(circle at top, #1e0d40 0%, var(--bg) 52%);
+      padding-bottom: 84px; position: relative; overflow-x: hidden;
+      border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; background: rgba(9, 4, 18, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .brand { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+    .brand span { color: #fff; }
+    .pills { display: flex; gap: 8px; }
+    .pill {
+      background: var(--card-2); border: 1px solid var(--border); padding: 5px 11px; border-radius: 20px;
+      font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .pill.gems { color: var(--cyan); border-color: rgba(56, 189, 248, 0.4); }
+    .pill.cash { color: var(--gold); border-color: rgba(251, 191, 36, 0.4); }
+
+    .screen { display: none; padding: 14px 16px; animation: fade 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .hero {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #1e1b4b 100%);
+      border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 18px; padding: 16px;
+      margin-bottom: 14px; box-shadow: 0 10px 25px rgba(139, 61, 255, 0.22);
+    }
+    .tag {
+      display: inline-block; background: rgba(251, 191, 36, 0.16); color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.45); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;
+    }
+    .btn-gold {
+      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #090412; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase;
+    }
+    .btn-purple {
+      width: 100%; border: none; border-radius: 12px; padding: 11px;
+      background: linear-gradient(90deg, #7c3aed, #8b3dff); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-outline { background: var(--card-2); border: 1px solid var(--border); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-sm { padding: 5px 10px; border-radius: 8px; border: none; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    input, select {
+      width: 100%; background: #090412; border: 1px solid var(--border); color: #fff;
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin: 5px 0 10px; outline: none;
+    }
+    input:focus { border-color: var(--purple); }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
+    .sec-head h3 { font-size: 16px; }
+    .sec-head span { font-size: 11px; color: var(--gold); font-weight: 600; }
+
+    .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mode-tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-align: center; cursor: pointer; position: relative; }
+    .mode-poster { width: 100%; aspect-ratio: 1 / 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 4px; background-size: cover; background-position: center; }
+    .mode-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,4,18,0.95) 10%, rgba(9,4,18,0.15) 65%, transparent 100%); }
+    .poster-badge-txt { position: relative; z-index: 2; font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 800; color: #ff3b3b; text-shadow: 0 2px 6px #000; }
+    .mode-label-bar { padding: 6px 4px; background: #120924; font-size: 10.5px; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .lock-overlay { position: absolute; inset: 0; z-index: 5; background: rgba(9, 4, 18, 0.74); backdrop-filter: blur(1px); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--gold); }
+
+    .tabs { display: flex; gap: 6px; background: var(--card); padding: 4px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .tab-btn { flex: 1; padding: 8px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--purple); color: #fff; }
+
+    .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .stage-box { background: #090412; border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 10px; }
+    .stage-box.active { border-color: var(--gold); background: rgba(251, 191, 36, 0.12); }
+
+    .squad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .slot { background: #090412; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 5px; background: linear-gradient(135deg, var(--purple), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #090412; }
+    .tick { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: #3b82f6; color: #fff; font-size: 9px; margin-left: 4px; }
+    .chat-box { background: #090412; border: 1px solid var(--border); border-radius: 12px; padding: 10px; height: 130px; overflow-y: auto; font-size: 12px; margin-bottom: 8px; }
+    .chat-msg { margin-bottom: 6px; }
+    .chat-msg b { color: var(--gold); }
+
+    .tx-row { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; }
+
+    .compliance-footer { text-align: center; font-size: 10.5px; color: var(--muted); padding: 12px 10px; margin-top: 8px; border-top: 1px solid var(--border); }
+    .compliance-links { color: #f87171; font-weight: 600; margin-top: 4px; cursor: pointer; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86); z-index: 120; align-items: center; justify-content: center; padding: 18px; }
+    .modal-bg.open { display: flex; }
+
+    .receipt-paper { width: 100%; max-width: 340px; background: #ffffff; color: #111827; padding: 22px 18px; position: relative; font-family: 'JetBrains Mono', monospace; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
+    .receipt-paper::before, .receipt-paper::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background-size: 16px 10px; }
+    .receipt-paper::before { top: -10px; background-image: linear-gradient(135deg, transparent 50%, #ffffff 50%), linear-gradient(225deg, transparent 50%, #ffffff 50%); }
+    .receipt-paper::after { bottom: -10px; background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%), linear-gradient(315deg, transparent 50%, #ffffff 50%); }
+    .rec-line { border-top: 1px dashed #9ca3af; margin: 10px 0; }
+    .rec-row { display: flex; justify-content: space-between; font-size: 11.5px; margin: 5px 0; }
+    .code-box { border: 1.5px dashed #374151; border-radius: 8px; padding: 10px; margin: 12px 0; text-align: center; background: #f9fafb; }
+    .copy-pill { display: inline-block; background: #111827; color: #fff; font-size: 10px; padding: 4px 10px; border-radius: 6px; margin-top: 6px; cursor: pointer; }
+
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: #100821; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 50; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; cursor: pointer; flex: 1; }
+    .nav-btn.active { color: var(--gold); }
+    .nav-btn span.ico { font-size: 18px; }
+
+        .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #1e103b; border: 1px solid var(--gold); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 200; display: none; text-align: center; max-width: 90%; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">👑 TOURNEX <span>ESPORTS</span></div>
+    <div class="pills">
+      <div class="pill gems" onclick="switchTab('wallet')">💎 <span id="top-gems">0</span></div>
+      <div class="pill cash" onclick="switchTab('wallet')">₹<span id="top-cash">0</span></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- 1. AUTH / LEVEL 40+ GATE -->
+  <div id="screen-auth" class="screen active">
+    <div class="hero" style="margin-top: 10px;" id="auth-form-card">
+      <span class="tag">🛡️ ANTI-HACK GATE • LEVEL 40+ ONLY</span>
+      <h1 style="font-size: 26px; margin-bottom: 4px;">PLAYER VERIFICATION</h1>
+      <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">Enter Free Fire IGN, UID & Level (40+). Admin verifies in-game on Telegram and unlocks access.</p>
+      <label style="font-size: 11px; color: var(--muted);">Free Fire IGN</label>
+      <input type="text" id="auth-ign" placeholder="e.g. RDX_PRINCE" />
+      <label style="font-size: 11px; color: var(--muted);">Free Fire UID</label>
+      <input type="number" id="auth-uid" placeholder="e.g. 248192041" />
+      <label style="font-size: 11px; color: var(--muted);">In-Game Level (Minimum 40)</label>
+      <input type="number" id="auth-lvl" placeholder="e.g. 58" />
+      <button class="btn-gold" onclick="submitVerification()">SEND UID FOR VERIFICATION →</button>
+    </div>
+
+    <div id="auth-pending-card" class="card" style="display:none; text-align:center; border-color: var(--gold);">
+      <div style="font-size: 36px; margin-bottom: 6px;">⏳</div>
+      <h3 style="font-size: 20px; color: var(--gold);">WAITING FOR ADMIN APPROVAL</h3>
+      <p style="font-size: 12px; color: var(--muted); margin: 6px 0 12px;">
+        UID <b id="pend-uid" style="color:#fff;"></b> (Lvl <b id="pend-lvl" style="color:var(--cyan);"></b>) sent to Admin. App unlocks automatically once approved!
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. HOME SCREEN -->
+  <div id="screen-home" class="screen">
+    <div class="tabs">
+      <button class="tab-btn" onclick="filterHomeTab('ongoing', this)">🔴 Ongoing</button>
+      <button class="tab-btn active" onclick="filterHomeTab('upcoming', this)">⚡ Upcoming</button>
+      <button class="tab-btn" onclick="filterHomeTab('results', this)">🏆 Results</button>
+    </div>
+
+    <div class="sec-head">
+      <h3>🎮 Tournaments</h3>
+      <span>Select your game</span>
+    </div>
+    <div class="modes-grid" id="modes-grid"></div>
+
+    <div class="sec-head">
+      <h3 id="mode-heading">⚡ LONE WOLF (LW 1V1)</h3>
+      <span>1,000 💎 = ₹1</span>
+    </div>
+    <div id="matches-container"></div>
+
+    <div class="compliance-footer">
+      <div><b>TOURNEX ESPORTS</b> • Operated by <b>SHAIKH NOORMOHAMMAD MOHAMMADISMAIL</b></div>
+      <div class="compliance-links" onclick="openRulesModal()">Terms & Conditions • Privacy Policy • Refund & Contact Us</div>
+    </div>
+  </div>
+
+  <!-- 3. ESPORTS SCREEN -->
+  <div id="screen-esports" class="screen">
+    <div class="tabs">
+      <button class="tab-btn active" id="es-tab-cup" onclick="switchEsportsSub('cup')">🏆 4-Sunday Cup</button>
+      <button class="tab-btn" id="es-tab-squad" onclick="switchEsportsSub('squad')">🚩 Squad & Chat</button>
+      <button class="tab-btn" id="es-tab-lb" onclick="switchEsportsSub('lb')">📊 Standings</button>
+    </div>
+
+    <div id="es-sub-cup">
+      <div class="hero">
+        <span class="tag">4 SUNDAYS • 6 MATCHES/SUNDAY • MONTHLY SALARY</span>
+        <h2 style="font-size: 22px;">SUNDAY SQUAD CHAMPIONSHIP</h2>
+        <p style="font-size: 11.5px; color: #cbd5e1; margin: 4px 0 10px;">
+          Enter only in <b>Sunday 1</b> (Roster locks after Stage 1). Hit minimum points cut-off every Sunday to reach Grand Final!
+        </p>
+
+        <div class="stages">
+          <div class="stage-box active"><b style="color:var(--gold);">SUN 1</b><br>6 Matches<br><span style="color:var(--green);">Min 30 Pts</span></div>
+          <div class="stage-box"><b>SUN 2</b><br>6 Matches<br><span style="color:var(--cyan);">Min 40 Pts</span></div>
+          <div class="stage-box"><b>SUN 3</b><br>Semi-Final<br><span style="color:var(--cyan);">Min 45 Pts</span></div>
+          <div class="stage-box"><b style="color:var(--gold);">SUN 4</b><br>Grand Final<br><span style="color:var(--gold);">Salary 🏆</span></div>
+        </div>
+
+        <div style="background:rgba(10,5,20,0.7); padding:10px; border-radius:10px; font-size:11.5px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>🥇 1st Squad (Equal Split)</span><b style="color:var(--gold);">1,60,000 💎 (₹160)</b></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>🥈 2nd Squad (Equal Split)</span><b style="color:var(--gold);">1,00,000 💎 (₹100)</b></div>
+          <div style="display:flex; justify-content:space-between;"><span>🥉 3rd Squad (Equal Split)</span><b style="color:var(--gold);">40,000 💎 (₹40)</b></div>
+        </div>
+
+        <button class="btn-gold" onclick="showToast('🏆 Sunday Cup opens once 16+ Squads are verified!')">REGISTER SQUAD (200 💎)</button>
+      </div>
+    </div>
+
+    <div id="es-sub-squad" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h3 style="font-size:18px; color:var(--gold);">RDX LEGENDS</h3>
+            <div style="font-size:11px; color:var(--muted);">🚩 Captain Controls Roster • <span style="color:var(--green);">Stage 1 Open</span></div>
+          </div>
+          <button class="btn-outline" onclick="showToast('📩 Share Squad ID with verified teammates!')">+ Invite UID</button>
+        </div>
+        <div class="squad-grid">
+          <div class="slot"><div class="avatar">P</div><div style="font-size:12px; font-weight:700;">🚩 RDX_PRINCE<span class="tick">✓</span></div><div style="font-size:10px; color:var(--gold);">Captain</div></div>
+          <div class="slot"><div class="avatar">K</div><div style="font-size:12px; font-weight:700;">RDX_KING<span class="tick">✓</span></div><div style="font-size:10px; color:var(--cyan);">Verified</div></div>
+          <div class="slot"><div class="avatar">D</div><div style="font-size:12px; font-weight:700;">RDX_DEVIL<span class="tick">✓</span></div><div style="font-size:10px; color:var(--cyan);">Verified</div></div>
+          <div class="slot" style="border-style:dashed; opacity:0.65;"><div class="avatar" style="background:#2e1b59; color:#fff;">+</div><div style="font-size:11px; font-weight:700;">Invite Slot 4</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:6px;">💬 Live Squad Chat</h3>
+        <div class="chat-box" id="squad-chat-box">
+          <div class="chat-msg"><b>🚩 Captain:</b> Sunday 6 matches ke liye sab 6:45 PM online aa jana!</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="chat-input" placeholder="Message squad..." style="margin:0;" />
+          <button class="btn-purple" style="width:auto; padding:0 14px;" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="es-sub-lb" style="display:none;">
+      <div class="sec-head"><h3>🏆 Sunday eSports Standings</h3><span>1 Kill = 1 Pt | Booyah = 12 Pts</span></div>
+      <div class="tx-row"><div><b>#1</b> &nbsp; 🚩 RDX LEGENDS</div><b style="color:var(--gold);">68 PTS</b></div>
+      <div class="tx-row"><div><b>#2</b> &nbsp; 🚩 SHADOW X</div><b style="color:var(--gold);">54 PTS</b></div>
+      <div class="tx-row"><div><b>#3</b> &nbsp; 🚩 FIRESTORM</div><b style="color:var(--gold);">47 PTS</b></div>
+    </div>
+  </div>
+
+  <!-- 4. WALLET SCREEN -->
+  <div id="screen-wallet" class="screen">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+      <div class="card" style="margin:0; padding:12px; text-align:center;">
+        <div style="font-size:10px; color:var(--cyan); font-weight:700;">GEMS WALLET</div>
+        <div class="raj" style="font-size:26px; font-weight:700;">💎 <span id="w-gems">0</span></div>
+        <div style="font-size:10px; color:var(--muted);">Ads + Top-up + Wins</div>
+      </div>
+      <div class="card" style="margin:0; padding:12px; text-align:center;">
+        <div style="font-size:10px; color:var(--gold); font-weight:700;">PAYOUT BALANCE</div>
+        <div class="raj" style="font-size:26px; font-weight:700; color:var(--gold);">₹<span id="w-cash">0</span></div>
+        <div style="font-size:10px; color:var(--green);">Min ₹10 Withdraw</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="font-size:15px;">⚡ Get Entry Gems</h3>
+        <span style="font-size:11px; color:var(--green); font-weight:700;">Deposit Fee: ₹0.00 (FREE)</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-purple" onclick="watchAdsGramAd()">🎬 Watch Ad (+50 💎)</button>
+        <button class="btn-gold" onclick="payWithCashfree(10, 900)">💎 Pay ₹10 = 900 Gems</button>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: rgba(251, 191, 36, 0.4);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="font-size:15px; color:var(--gold);">🔄 Gems to Rupees Converter</h3>
+                <button class="btn-sm" style="background:#2f1c5c; color:var(--gold);" onclick="openRulesModal()">? Rules</button>
+      </div>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">Rate: <b>1,000 Gems = ₹1.00</b></p>
+      <div style="display:flex; gap:8px;">
+        <input type="number" id="convert-input" placeholder="Enter Gems (min 1000)" style="margin:0;" />
+        <button class="btn-gold" style="width:auto; padding:0 16px;" onclick="convertGems()">Convert</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="font-size:15px;">💸 Withdraw Payout (Min ₹10)</h3>
+        <span style="font-size:10px; color:var(--gold);">₹1.00 Processing Fee</span>
+      </div>
+      <select id="payout-method" onchange="togglePayoutPlaceholder()">
+        <option value="UPI">UPI Transfer (₹10 Deducted -> ₹9.00 Net)</option>
+        <option value="REDEEM">Google Play ₹10 Redeem Code (₹11 Deducted)</option>
+      </select>
+      <input type="text" id="payout-dest" placeholder="Enter UPI ID (e.g. player@oksbi)" />
+      <button class="btn-purple" onclick="processWithdrawal()">Withdraw Now</button>
+    </div>
+
+    <div class="sec-head">
+      <h3>🧾 Transaction History</h3>
+      <span>Tap item for Zigzag Bill</span>
+    </div>
+    <div id="tx-history"></div>
+  </div>
+
+  <!-- 5. PROFILE SCREEN -->
+  <div id="screen-profile" class="screen">
+    <div class="card" style="text-align:center;">
+      <div class="avatar" style="width:60px; height:60px; font-size:22px;">P</div>
+      <h2 id="prof-name" style="font-size:22px; display:flex; align-items:center; justify-content:center;">Player</h2>
+      <div style="font-size:12px; color:var(--muted);">UID: <span id="prof-uid">--</span> • Level: <b id="prof-lvl" style="color:var(--gold);">--</b></div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; background:#090412; padding:10px; border-radius:12px;">
+        <div><div id="st-matches" class="raj" style="font-size:20px; font-weight:700;">0</div><div style="font-size:10px; color:var(--muted);">MATCHES</div></div>
+        <div><div id="st-kills" class="raj" style="font-size:20px; font-weight:700; color:var(--cyan);">0</div><div style="font-size:10px; color:var(--muted);">AUTO KILLS</div></div>
+        <div><div id="st-won" class="raj" style="font-size:20px; font-weight:700; color:var(--gold);">0</div><div style="font-size:10px; color:var(--muted);">GEMS WON</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:6px 14px;">
+      <div class="tx-row" style="border:none; margin:0; padding:12px 0; border-bottom:1px solid var(--border);" onclick="copyRefLink()">
+        <span style="font-size:13px; font-weight:600;">🎁 Refer & Earn (+100 💎)</span><span>›</span>
+      </div>
+      <div class="tx-row" style="border:none; margin:0; padding:12px 0; border-bottom:1px solid var(--border);" onclick="openRulesModal()">
+        <span style="font-size:13px; font-weight:600;">📜 Rules, Terms & Refund Policy</span><span>›</span>
+      </div>
+      <div class="tx-row" style="border:none; margin:0; padding:12px 0;" onclick="showToast('💬 Support: Contact TOURNEX ESPORTS Admin')">
+        <span style="font-size:13px; font-weight:600;">🎧 Customer Support</span><span>›</span>
+      </div>
+    </div>
+
+    <div class="compliance-footer">
+      <div><b>TOURNEX ESPORTS</b> • Operated by <b>SHAIKH NOORMOHAMMAD MOHAMMADISMAIL</b></div>
+      <div class="compliance-links" onclick="openRulesModal()">Terms & Conditions • Privacy Policy • Refund & Contact Us</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottom-nav" class="bottom-nav" style="display:none;">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
+    <button class="nav-btn" id="nav-esports" onclick="switchTab('esports')"><span class="ico">🏆</span>eSports</button>
+    <button class="nav-btn" id="nav-wallet" onclick="switchTab('wallet')"><span class="ico">💎</span>Wallet</button>
+    <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="ico">👤</span>Profile</button>
+  </nav>
+
+  <!-- ZIGZAG THERMAL RECEIPT MODAL -->
+  <div id="receipt-modal" class="modal-bg" onclick="if(event.target===this) closeReceipt()">
+    <div class="receipt-paper" id="receipt-content"></div>
+  </div>
+
+  <!-- RULES MODAL -->
+  <div id="rules-modal" class="modal-bg" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="card" style="max-width:360px; width:100%; border-color:var(--gold);">
+      <h3 style="font-size:18px; color:var(--gold); margin-bottom:8px;">📜 Rules, Terms & Refund Policy</h3>
+      <ul style="font-size:12px; color:#cbd5e1; padding-left:16px; line-height:1.6;">
+        <li><b>Operator:</b> TOURNEX ESPORTS is operated by SHAIKH NOORMOHAMMAD MOHAMMADISMAIL.</li>
+        <li><b>Single Currency:</b> 1,000 Gems = ₹1.00.</li>
+        <li><b>Deposit & Refund Policy:</b> ₹0.00 deposit fee on Gems top-ups. Purchased Entry Gems are non-refundable and used for tournament entry only.</li>
+        <li><b>Minimum Payout & Fee:</b> Min ₹10.00 via UPI or Google Play Redeem Code. Flat ₹1.00 processing fee applies on withdrawals.</li>
+        <li><b>Fair Play:</b> Level 40+ verified accounts only. Hack/emulator = permanent ban.</li>
+      </ul>
+      <button class="btn-gold" style="margin-top:12px;" onclick="document.getElementById('rules-modal').classList.remove('open')">GOT IT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  const cashfree = Cashfree({ mode: "production" });
+
+  // EASY MODE CONTROLLER: Abhi sirf LW 1V1 aur CS 1V1 (locked: false) chalu hain
+  const GAME_MODES = [
+    { id: "lw1v1", label: "LONE WOLF", badge: "LW 1V1", fee: 100, prize: 180, bg: "linear-gradient(135deg,#450a0a,#1e1b4b)", img: "", locked: false },
+    { id: "cs1v1", label: "CLASH SQUAD", badge: "CS 1V1", fee: 100, prize: 180, bg: "linear-gradient(135deg,#7f1d1d,#0f172a)", img: "", locked: false },
+    { id: "fullmap", label: "FULL MAP", badge: "FULL MAP", fee: 100, prize: 500, bg: "linear-gradient(135deg,#78350f,#1e1b4b)", img: "", locked: true },
+    { id: "survival", label: "SURVIVAL", badge: "SURVIVAL", fee: 100, prize: 400, bg: "linear-gradient(135deg,#1e3a8a,#090412)", img: "", locked: true },
+    { id: "freematches", label: "FREE MATCHES", badge: "FREE", fee: 50, prize: 80, bg: "linear-gradient(135deg,#064e3b,#090412)", img: "", locked: true },
+    { id: "mix2v2", label: "LW/CS 2V2 MIX", badge: "LW/CS 2V2", fee: 150, prize: 260, bg: "linear-gradient(135deg,#581c87,#090412)", img: "", locked: true },
+    { id: "csheadshot", label: "CS HEADSHOT", badge: "CS HEADSHOT", fee: 100, prize: 180, bg: "linear-gradient(135deg,#881337,#090412)", img: "", locked: true },
+    { id: "lwheadshot", label: "LW HEADSHOT", badge: "LW HEADSHOT", fee: 100, prize: 180, bg: "linear-gradient(135deg,#312e81,#090412)", img: "", locked: true },
+    { id: "cs4v4", label: "CS 4V4", badge: "CS 4V4", fee: 200, prize: 350, bg: "linear-gradient(135deg,#701a75,#090412)", img: "", locked: true }
+  ];
+
+  // APNA FIREBASE CONFIG YAHAN PASTE KAREIN
+  const firebaseConfig = {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "YOUR_https://firebaseapp.com",
+    databaseURL: "https://YOUR_https://firebaseio.com",
+    projectId: "YOUR_PROJECT"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // APNA ADSGRAM REWARDED BLOCK ID YAHAN PASTE KAREIN
+  const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "YOUR_ADSGRAM_BLOCK_ID" }) : null;
+
+  const tgUser = tg?.initDataUnsafe?.user || { id: "demo_user_101", first_name: "RDX_PRINCE" };
+  const userId = String(tgUser.id);
+
+  let userData = {
+    ign: tgUser.first_name || "Player",
+    uid: "",
+    level: 0,
+    status: "new",
+    blueTick: false,
+    gems: 100,
+    cash: 0,
+    matches: 0,
+    kills: 0,
+    gemsWon: 0,
+    transactions: {}
+  };
+  let activeModeObj = GAME_MODES[0];
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.innerText = msg;
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 2600);
+  }
+
+  db.ref(`users/${userId}`).on("value", (snap) => {
+    if (snap.exists()) {
+      userData = { ...userData, ...snap.val() };
+      if (userData.status === "approved") {
+        document.getElementById("screen-auth").classList.remove("active");
+        document.getElementById("bottom-nav").style.display = "flex";
+        if (!document.querySelector(".screen.active")) switchTab("home");
+      } else if (userData.status === "pending") {
+        document.getElementById("auth-form-card").style.display = "none";
+        document.getElementById("auth-pending-card").style.display = "block";
+        document.getElementById("pend-uid").innerText = userData.uid;
+        document.getElementById("pend-lvl").innerText = userData.level;
+      } else if (userData.status === "rejected") {
+        document.getElementById("auth-form-card").style.display = "block";
+        document.getElementById("auth-pending-card").style.display = "none";
+        showToast("❌ Verification Rejected. Enter valid Level 40+ UID.");
+      }
+      updateUI();
+    }
+  });
+
+  async function submitVerification() {
+    const ign = document.getElementById("auth-ign").value.trim();
+    const uid = document.getElementById("auth-uid").value.trim();
+    const lvl = parseInt(document.getElementById("auth-lvl").value, 10);
+
+    if (!ign || !uid || isNaN(lvl)) return showToast("⚠️ Fill IGN, UID & Level!");
+    if (lvl < 45) return showToast("🚫 Minimum Level 45 required!");
+
+    await db.ref(`users/${userId}`).update({ ign, uid, level: lvl, status: "pending", gems: userData.gems || 100 });
+    await fetch("/api/bot", {
+      method: "POST",
+        headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "notify_verify", tgId: userId, ign, uid, level: lvl })
+    });
+    showToast("📨 Sent to Admin! Waiting for approval...");
+  }
+
+  async function payWithCashfree(amount, gems) {
+    showToast("⏳ Opening Cashfree Payment...");
+    try {
+      const res = await fetch("/api/bot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "create_cashfree_order", tgId: userId, ign: userData.ign, amount, gems })
+      });
+      const data = await res.json();
+      if (!data.ok || !data.payment_session_id) return showToast("⚠️ Payment gateway error. Try again!");
+      cashfree.checkout({ paymentSessionId: data.payment_session_id, redirectTarget: "_self" });
+    } catch (e) {
+      showToast("⚠️ Network error while starting payment.");
+    }
+  }
+
+  function renderModeTiles() {
+    document.getElementById("modes-grid").innerHTML = GAME_MODES.map((m, idx) => {
+      const bgStyle = m.img ? `background-image:url('${m.img}')` : `background:${m.bg}`;
+      return `
+        <div class="mode-tile" onclick="handleModeClick(${idx})">
+          ${m.locked ? `<div class="lock-overlay">🔒<br>SOON</div>` : ""}
+          <div class="mode-poster" style="${bgStyle}">
+            <div class="poster-badge-txt">${m.badge}</div>
+          </div>
+          <div class="mode-label-bar">${m.label}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function handleModeClick(idx) {
+    const m = GAME_MODES[idx];
+    if (m.locked) return showToast(`🔒 ${m.label} abhi band hai! Abhi sirf LW 1V1 & CS 1V1 chalu hain.`);
+    activeModeObj = m;
+    document.getElementById("mode-heading").innerText = `⚡ ${m.label} (${m.badge})`;
+    renderMatches("upcoming");
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("screen-" + tab).classList.add("active");
+    document.getElementById("nav-" + tab).classList.add("active");
+    updateUI();
+  }
+
+  function switchEsportsSub(sub) {
+    ["cup", "squad", "lb"].forEach(k => {
+      document.getElementById("es-sub-" + k).style.display = k === sub ? "block" : "none";
+      document.getElementById("es-tab-" + k).classList.toggle("active", k === sub);
+    });
+  }
+
+  function filterHomeTab(type, btn) {
+    btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderMatches(type);
+  }
+
+  function renderMatches(status = "upcoming") {
+    const c = document.getElementById("matches-container");
+    if (status === "results") {
+      c.innerHTML = `<div class="card"><div style="font-weight:700;">${activeModeObj.badge} #104</div><div style="font-size:12px; color:var(--gold); margin-top:4px;">🏆 Winner: ${userData.ign} (+${activeModeObj.prize} 💎)</div></div>`;
+      return;
+    }
+    c.innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span class="tag" style="margin:0;">${activeModeObj.badge}</span>
+            <h3 style="font-size:17px; margin-top:4px;">1v1 Arena Match #208</h3>
+            <div style="font-size:11px; color:var(--muted);">🕒 Today, 9:00 PM • Slots: 1/2</div>
+          </div>
+          <button class="btn-gold" style="width:auto; padding:9px 14px;" onclick="joinMatch(${activeModeObj.fee})">Join (${activeModeObj.fee} 💎)</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <span>Winner Reward: <b style="color:var(--gold);">${activeModeObj.prize} Gems 💎</b></span>
+          <span>Verified Players Only</span>
+        </div>
+      </div>
+    `;
+  }
+
+  async function joinMatch(cost) {
+    if (userData.gems < cost) { switchTab("wallet"); return showToast("💎 Not enough Gems! Watch Ad or Top-up"); }
+    await db.ref(`users/${userId}`).update({ gems: userData.gems - cost });
+    showToast("✅ Joined! Room ID & Pass 10 mins before match.");
+  }
+
+  function sendChat() {
+    const inp = document.getElementById("chat-input");
+    const msg = inp.value.trim();
+    if (!msg) return;
+    const box = document.getElementById("squad-chat-box");
+    box.innerHTML += `<div class="chat-msg"><b>🚩 ${userData.ign}:</b> ${msg}</div>`;
+    box.scrollTop = box.scrollHeight;
+    inp.value = "";
+  }
+
+  function watchAdsGramAd() {
+    if (!AdController) return showToast("⚠️ AdsGram SDK not loaded");
+    AdController.show().then(async () => {
+      await db.ref(`users/${userId}`).update({ gems: (userData.gems || 0) + 50 });
+      showToast("💎 +50 Gems Credited!");
+    }).catch(() => {
+      showToast("⚠️ Ad skipped or unavailable right now.");
+    });
+  }
+
+  async function convertGems() {
+    const val = parseInt(document.getElementById("convert-input").value, 10);
+    if (isNaN(val) || val < 1000) return showToast("⚠️ Minimum 1,000 Gems required!");
+    if (val > userData.gems) return showToast("⚠️ Not enough Gems!");
+
+    const rs = Math.floor(val / 1000);
+    const usedGems = rs * 1000;
+    const txId = "CNV" + Math.floor(10000 + Math.random() * 90000);
+    const now = new Date();
+
+    await db.ref(`users/${userId}`).update({ gems: userData.gems - usedGems, cash: (userData.cash || 0) + rs });
+    await db.ref(`users/${userId}/transactions/${txId}`).set({
+      id: txId, title: `Converted ${usedGems} Gems`, sub: "Added to Payout Balance",
+      displayAmt: `+₹${rs}.00`, date: now.toLocaleDateString("en-GB"),
+      time: now.toTimeString().slice(0, 5) + " hrs", item: `${usedGems} Gems Conversion`,
+      itemAmt: `₹${rs}.00`, fee: "₹0.00", total: `₹${rs}.00`, status: "CONVERTED", codeOrUtr: ""
+    });
+    document.getElementById("convert-input").value = "";
+    showToast(`✅ Converted to ₹${rs}.00!`);
+  }
+
+  function togglePayoutPlaceholder() {
+    const m = document.getElementById("payout-method").value;
+    document.getElementById("payout-dest").placeholder = m === "UPI" ? "Enter UPI ID (e.g. player@oksbi)" : "Enter Telegram @username or Email";
+  }
+
+  async function processWithdrawal() {
+    const method = document.getElementById("payout-method").value;
+    const dest = document.getElementById("payout-dest").value.trim();
+    if (!dest) return showToast("⚠️ Enter UPI ID or Email!");
+
+    const isUpi = method === "UPI";
+    const required = isUpi ? 10 : 11;
+    if ((userData.cash || 0) < required) return showToast(isUpi ? "⚠️ Minimum ₹10 required!" : "⚠️ Need ₹11 (₹10 Code + ₹1 Fee)!");
+
+    const txId = (isUpi ? "UPI" : "GPY") + Math.floor(10000 + Math.random() * 90000);
+    const now = new Date();
+    const netAmt = isUpi ? 9 : 10;
+
+    await db.ref(`users/${userId}`).update({ cash: userData.cash - required });
+    await db.ref(`users/${userId}/transactions/${txId}`).set({
+      id: txId, title: isUpi ? "UPI Payout (₹9.00 Net)" : "1x Google Play ₹10",
+      sub: "Tap for Zigzag Receipt", displayAmt: `₹${required}.00`,
+      date: now.toLocaleDateString("en-GB"), time: now.toTimeString().slice(0, 5) + " hrs",
+      item: isUpi ? "UPI Cash Transfer" : "1x Google Play ₹10",
+      itemAmt: `₹${netAmt}.00`, fee: "₹1.00", total: `₹${required}.00`,
+      status: "PENDING", codeOrUtr: ""
+    });
+
+    await fetch("/api/bot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "notify_payout", tgId: userId, ign: userData.ign, txId, method, dest, netAmt, totalDeducted: required })
+    });
+
+    document.getElementById("payout-dest").value = "";
+    showToast("✅ Payout requested! Receipt updates once processed.");
+  }
+
+  function openReceipt(txId) {
+    const tx = userData.transactions[txId];
+    if (!tx) return;
+
+    const codeSection = tx.codeOrUtr ? `
+      <div class="code-box">
+        <div style="font-size:10px; color:#4b5563;">REDEEM CODE / UTR</div>
+        <div style="font-size:13px; font-weight:700; letter-spacing:1px; margin-top:4px;">${tx.codeOrUtr}</div>
+        <div class="copy-pill" onclick="copyText('${tx.codeOrUtr}')">📋 Copy</div>
+      </div>` : (tx.status === "PENDING" ? `<div class="code-box"><div style="font-size:11px; color:#d97706;">⏳ PROCESSING BY ADMIN</div></div>` : "");
+
+    document.getElementById("receipt-content").innerHTML = `
+      <div style="text-align:center;">
+        <div style="font-weight:700; font-size:14px;">TOURNEX ESPORTS TERMINAL</div>
+        <div style="font-size:10px; color:#4b5563;">INSTANT ESPORTS VOUCHER • INDIA</div>
+      </div>
+      <div class="rec-line"></div>
+      <div class="rec-row"><span>BILL NO: ${tx.id}</span><span>${tx.time}</span></div>
+      <div class="rec-row"><span>DATE: ${tx.date}</span><span>STATUS: ${tx.status}</span></div>
+      <div class="rec-line"></div>
+      <div class="rec-row" style="font-weight:700;"><span>ITEM DESCRIPTION</span><span>AMOUNT</span></div>
+      <div class="rec-row"><span>${tx.item}</span><span>${tx.itemAmt}</span></div>
+      <div class="rec-row" style="color:${tx.fee.includes('0.00') ? '#059669' : '#b45309'};"><span>Processing Fee</span><span>${tx.fee}</span></div>
+      <div class="rec-line"></div>
+      <div class="rec-row" style="font-weight:700; font-size:13px;"><span>TOTAL SETTLED</span><span>${tx.total}</span></div>
+      ${codeSection}
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:16px; font-size:10px;">
+        <div><b>VERIFIED DIGITAL<br>RECEIPT</b></div>
+        <div style="text-align:right;">
+          <div style="font-family:cursive; color:#1d4ed8; font-size:15px;">TournexAuth</div>
+          <div>Auth. Signatory</div>
+        </div>
+      </div>`;
+    document.getElementById("receipt-modal").classList.add("open");
+  }
+
+    function closeReceipt() { document.getElementById("receipt-modal").classList.remove("open"); }
+  function openRulesModal() { document.getElementById("rules-modal").classList.add("open"); }
+  function copyText(txt) { navigator.clipboard?.writeText(txt); showToast("📋 Copied!"); }
+  function copyRefLink() { copyText(`https://t.me{userId}`); }
+
+  function updateUI() {
+    document.getElementById("top-gems").innerText = userData.gems || 0;
+    document.getElementById("top-cash").innerText = userData.cash || 0;
+    document.getElementById("w-gems").innerText = userData.gems || 0;
+    document.getElementById("w-cash").innerText = userData.cash || 0;
+
+    document.getElementById("prof-name").innerHTML = `${userData.ign} ${userData.blueTick ? '<span class="tick">✓</span>' : ''}`;
+    document.getElementById("prof-uid").innerText = userData.uid || "--";
+    document.getElementById("prof-lvl").innerText = userData.level || "--";
+    document.getElementById("st-matches").innerText = userData.matches || 0;
+    document.getElementById("st-kills").innerText = userData.kills || 0;
+    document.getElementById("st-won").innerText = userData.gemsWon || 0;
+
+    const txList = Object.values(userData.transactions || {}).reverse();
+    document.getElementById("tx-history").innerHTML = txList.length
+      ? txList.map(tx => `
+        <div class="tx-row" onclick="openReceipt('${tx.id}')">
+          <div>
+            <div style="font-size:12.5px; font-weight:700;">${tx.title}</div>
+            <div style="font-size:10.5px; color:var(--muted);">${tx.status} • Tap for Bill 🧾</div>
+          </div>
+          <div style="font-weight:800; font-size:13px; color:var(--gold);">${tx.displayAmt}</div>
+        </div>`).join("")
+      : `<div style="text-align:center; font-size:12px; color:var(--muted); padding:14px;">No transactions yet</div>`;
+  }
+
+  renderModeTiles();
+  renderMatches("upcoming");
+</script>
+</body>
+</html>
